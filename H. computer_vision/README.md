@@ -1,196 +1,144 @@
-**List of Time Series Models:**
-				
-![image](https://github.com/user-attachments/assets/ab1386a7-c571-43ab-aa98-3ed0905c4d73)
+# VidScope 5.0 — AI Video Intelligence Studio
 
-**Latest MoR vs Transformer:**
+**A local-first, evidence-driven creative workstation for video generation, editing, analytics, multi-model evaluation and auditable AI workflows.**
 
-<img width="1508" height="488" alt="image" src="https://github.com/user-attachments/assets/c3dea711-29e5-4f44-97a7-8964b9bfa4a1" />
+Release 0.5.0 · 27 December 2026 · MIT
 
+VidScope V4 redesigns the V1–V3 workstation around a media canvas, storyboards, timeline editing, a searchable asset library, agent skills and traceability. It uses an original Material 3 Expressive-inspired design system, three palettes (Light, Dark and Sky Blue), responsive layouts and no CDN dependencies. All of V3's single-generation, multi-model benchmarking and analysis methods remain available.
 
-**CNN Model Architectures:**
+> The bundled CPU generator is procedural, not a neural text-to-video foundation model. Optional local neural models require compatible installed weights/hardware. Google models require explicit consent, Internet connectivity, entitlements and credentials. This is a single-user GitHub research workstation, not a deployed enterprise SaaS; managed identity, gateways, safety services and collaboration are deployment work, not simulated capabilities.
 
-<img width="1717" height="443" alt="image" src="https://github.com/user-attachments/assets/699665f6-157a-434f-8ab5-f8bdc00718ab" />
+## What's new in 5.0
 
---------------------------------------------
+- **GitHub Pages-ready static edition** in `docs/index.html`, with no server, installation, credentials or external CDN calls. It actually decodes videos in the browser and calculates visual/scene/audio evidence. It is not a mock-up of the Python engine.
+- **History / Archive** in both editions. Local runs store the original video and reports automatically under the selected workspace (`runs/` by default); reopen original video, evaluation and measured evidence after restarting. The Pages edition stores reports and original video blobs in IndexedDB on the same origin; export a portable ZIP or, where supported, write a run folder to disk.
+- **Three original 15+ second MP4 calibration fixtures** with annotated scene boundaries. Use Video Analytics → Sample video lab to preview and analyse. Every run calculates evidence anew; no canned analysis.
+- Same full local generation studio, Google adapters, multi-model benchmarking, storyboard, timeline, agents, evaluation and trace tools. Light default, Dark and Sky Blue retained.
 
-**Backpropagation Technique:**
+## Publish on GitHub Pages (no Python required)
 
-![image](https://github.com/user-attachments/assets/01b02ad8-b838-4d5e-974c-730a27fa9532)
+1. Extract the ZIP and upload the **contents** of the project folder into your GitHub repository (including `docs/.nojekyll`, `.github/` and both sample directories).
+2. In repository **Settings → Pages**, choose **Deploy from a branch**, select `main` and **/docs**, then Save. If your default branch is different, select that branch. GitHub publishes the static site; it does not run FastAPI. See [official setup documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
+3. Once GitHub reports successful deployment, open `https://YOUR-USERNAME.github.io/YOUR-REPOSITORY/`. The browser edition uses relative URLs, so project subpaths work. A public repo publishes the sample clips and source code; never commit sensitive user runs or keys.
+4. Click **Analyse sample**. Wait for real frame measurements and the scene-cut evaluation; open **History / Archive** and reopen the saved clip. Export the ZIP to keep results independent of browser storage.
 
---------------------------------------------
+Local static preview: run `python -m http.server 8000 --directory docs` in the repo and open `http://localhost:8000/`. For the full edition use the Windows/Unix launchers below. No live cloud API is called by the static site.
 
+| Feature | Local edition | GitHub Pages |
+| --- | --- | --- |
+| Analysis | FFmpeg, optional local/cloud neural models | Canvas, frame histograms, motion, Web Audio (codec permitting) |
+| Generation/AI agents/advanced evaluations | Available (neural options require credentials/weights) | Use local edition; not exposed on static site |
+| Persistent history | Project workspace on disk | IndexedDB per browser origin; directory or ZIP export |
+| Sample evaluation | Run reference scene metrics | Run one-to-one reference scene metrics |
+| User media | Local disk | Browser only; no upload endpoint |
 
-**Case Study 1: Multi-Variable Time Series Analysis**   
+### Original calibration clips
 
-Numerous large-scale projects and prominent financial institutions focus
- on predicting financial markets using advanced Artificial Intelligence (AI) and
- Machine Learning (ML) approach, leading to publicly available stock indices data
- sets. In this report, we will model, integrate the financial market movements using
- probabilistic graphical model approach and will incorporate economic indicators
- using external factors.
- 
- This probabilistic approach incorporating a wide range of external factors that
- influence market behavior, such as macroeconomic trends, economic indicators,
- geopolitical events, technical indicators, regional and sector-specific develop
-ments.
+| Clip | Duration | Designed evidence | Annotated cuts |
+| --- | ---: | --- | --- |
+| Conveyor inspection | 18 s | Moving workpieces, defect close-up, stopped line | 6, 12 s |
+| Image quality calibration | 20 s | Sharp grid, blur, low-light, high contrast motion | 5, 10, 15 s |
+| Signal and operations briefing | 18 s | Silent baseline, steady diagnostic tone, intermittent pulses | 6, 12 s |
 
-**Data Sources and Collection: ** 
-Data used in this project were collected mainly from yahoo finance and government open source platforms. 
+These are synthetic original research fixtures, not footage of real industrial operations. The diagnostic tones are non-musical. Rebuild with `python scripts/build_samples.py` (requires base dependencies/FFmpeg), the script mirrors the generated samples into `docs/pages/samples/` automatically. The published catalog includes checksums and exact reference annotations. See [deployment & archive guide](docs/PAGES_DEPLOYMENT.md).
 
-Major 7 indices  were considered in this study in three different regions such  as US, Europe and Asia. We use python API which will pull  historical data from yahoo finance (Indices data) and world  bank (wbdata for economic indicators) and store it in google  cloud for model development.
+## Previous release: 4.1
 
- Some of major indices were considers such as:
- 
- • SP 500 (Standard and Poor’s 500)– USA: 500  of the largest publicly traded companies in the United States.
- 
- • DowJones Industrial Average (DJIA)– USA: Includes 30  major, large-cap companies.
- 
- • NASDAQComposite– USA: 3,000  companies listed on the NASDAQ Stock Market.
- 
- • FTSE 100 (Financial Times Stock Exchange 100 Index) UK:  100 largest companies listed on the London Stock Exchange.
- 
- • Nikkei 225– Japan: 225 blue-chip companies listed on the Tokyo Stock Exchange.
- 
- • DAX(Deutscher Aktienindex)– Germany: It tracks 40 of the largest and most liquid companies on the Frankfurt Stock  Exchange.
- 
- • Sensex (Sensitive Index)– India: Sensex tracks 30 well established and financially sound companies listed on the  Bombay Stock Exchange.
+- **Fix for Windows error 10048:** launchers select and reserve a free loopback port, starting at 8765, then open that exact app URL only after it starts. An existing process is never stopped. A workspace lock introduced in V4.1 prevents two V4.1 servers from writing the same runs folder.
+- **Video Generator is the default workspace:** direct prompt-to-video creation, native MP4 sample preview, example prompt cards, multi-model selection, optional advanced controls, evaluation, export, analysis, timeline and trace handoff. Storyboard retains a distinct sidebar entry.
+- **Light is the default**, with Dark and Sky Blue selectable in the header or Settings. A new versioned preference key resets older dark-default installs to Light once, then remembers your chosen theme.
+- The header, server startup line and /api/version identify the source release. Cache-busted assets prevent stale V4 web files when reusing a port.
 
+## Workspaces
 
-** Model Approach:**
-1. Data Collection, (Yahoo finance for exploratory purpose)
-2. Data Preprocessing,
-3. Feature Engineering, (Functions to create 15 different technical indicators to evaluate the stocks)
-4. Model Selection (Time series models)
-5. Evaluation Metrics (Mean Square Error (MSE), Mean Absolute Error (MAE))
-6. Results Interpretation And Visualization
+| Surface | Working capability |
+| --- | --- |
+| Video Generator / Storyboard | Direct prompt-to-video and multi-model generation; persistent storyboard, shot briefs, continuity notes, priorities, generation estimates, per-shot engine/profile, approval, selective regeneration, available image/video references, preview and timeline handoff. Single-clip multi-model comparison preserved. |
+| Timeline editor | Trim, split, reorder, scrub and assemble video clips; user-supplied audio with offset/gain; editable timed captions/descriptions; agent highlight suggestions; actual H.264 MP4 and WebVTT export. |
+| Analytics | Bounded frame/audio analysis, scene detection, quality diagnostics, optional local objects, OCR, speech, captions, semantic search and optical flow; optional Gemini video review, labeled evaluation. |
+| Asset library | Import video/image/audio, reuse analysis inputs and generated/editorial outputs, paginated cards, thumbnails, metadata, search including indexed temporal evidence. |
+| Agent control tower | Local Director, Analyst, Editor, Accessibility, Brand Safety and Auditor roles; seven structured, versioned skills; review workflow, evidence gaps, handoffs, health/status/history and human review. |
+| Evaluation lab | Actual technical checks, optional rubric judges, model comparisons, repeatable benchmark trials, performance and human reviews, current saved-job monitoring, link to evidence traces. |
+| Trace explorer | Job state, signed local event chain, stage traces, evidence reports and downloadable bounded audit packages; clear local/managed identity and safety distinction. |
+| History / Archive | Persistent run folders: reopen original analysis inputs, reports and evaluations; generation, benchmarks, edits and agents indexed. |
+| Architecture | Model roles, data flow, integration readiness and local/cloud boundaries. |
+| Settings | Masked API key, cloud opt-in, Vertex project/location, local model paths, role preferences, density, themes and defaults. |
 
-![image](https://github.com/user-attachments/assets/c51eb893-0558-47f0-b4a7-98261db5507e)
+## Start in Windows
 
-----------------------------------------------------
+1. Install **Python 3.11–3.13** from [python.org](https://www.python.org/) and current [FFmpeg/FFprobe](https://ffmpeg.org/download.html), ensuring both are on PATH. For example, in Windows Terminal:
 
-**Case Study 2: Smart Buildings & Smart Cities Analytics:**
+   ```cmd
+   winget install --id Gyan.FFmpeg --exact
+   ```
 
-City List: Created a list of 20 major cities with their latitude and longitude coordinates.
+   Verify the publisher and package first. Close/reopen the terminal. Run `ffmpeg -version` and `ffprobe -version`. A Python ffmpeg wrapper alone does not install these required executables.
+2. Extract the ZIP into a fresh folder. Double-click **`START_VIDSCOPE.bat`** at the ZIP root (or `scripts/start_windows.bat`). Or:
 
-Loop through Cities: The For loop goes through each city and calls get_weather_open_meteo, passing the latitude, longitude, and city name. 
+   ```cmd
+   python -m venv .venv
+   .venv\Scripts\python.exe -m pip install -e .
+   .venv\Scripts\python.exe -m vidscope serve --open-browser
+   ```
 
-Prediction: Time series foundational models would be utilized.
-
-** Model Approach:**
-1. Data Collection, (Major Weather Platforms API's),
-        Example APIs for real-time environmental data:
-	A. OpenWeatherMap (Temperature, humidity, wind, air quality) → https://openweathermap.org/api
-	
-	B. AirVisual API (CO2, PM2.5, Air Quality Index) → https://www.iqair.com/
-	
-	C. SmartThings API (IoT device integration) → https://smartthings.developer.samsung.com/
-	
-	D. **Google's SMart Buildings:** https://www.tensorflow.org/datasets/catalog/smart_buildings
-	
-	E. **CU-BEMS, smart building energy and IAQ data** [https://www.tensorflow.org/datasets/catalog/smart_buildings](https://www.kaggle.com/datasets/claytonmiller/cubems-smart-building-energy-and-iaq-data)
-		
-	F. Smart Cities: https://www.kaggle.com/datasets/magdamonteiro/smart-cities-index-datasets/data
-
-	G. **Open Buildings:** https://sites.research.google/gr/open-buildings/
-
-	H. **Smart Building Simulators:** https://github.com/google/sbsim
-
-	I. Plus Code: https://maps.google.com/pluscodes/
-
-
-3. Data Preprocessing
+3. The launcher opens the **actual URL** from its READY message. If 8765 is occupied (e.g. by V1), the app picks 8766 or another free port; do not reopen an old 8765 tab. The first screen must show **Video Generator** and **5.0** in the header. Choose **Use sample prompt**, select Local Motion, and click **Generate video & evaluate**. Play the resulting clip, export it, evaluate it or send it to Timeline. To assemble multiple shots, open **Storyboard** from the sidebar. Try importing your own video in Assets and running an evidence review in Agents.
    
-   A. Missing Data Handling: Simple averaging, forward fill (windows lead), backward fill (windows lag), mean/average.
-   
-4. Feature Engineering, (Functions to create/select different variables like Temperature, Humidity, CO2, PM2.5, VOCs, Noise, wind speed, carbon emissions, Oxygen, Light Levels, Air flow, thermal, vibrations and lot more.,)
-5. Model Selection,
-   A. Weights Normalization, standardizations.(Min-Max Scalling, z-Scoring etc.,)
+   To select a specific port manually, use `.venv\Scripts\python.exe -m vidscope serve --port 8766 --open-browser`. If that port is in use, omit --port for automatic selection, or use --port 0. No existing process is terminated.
+4. Keep earlier V1–V4.0 files as backup. To reuse an existing runs folder, close all other VidScope servers first, back up the workspace and use `vidscope serve --workspace PATH`. Do not publish your runs, model weights or keys.
 
-![image](https://github.com/user-attachments/assets/269f508b-9207-42a1-80eb-fc5e7b1deb26)
+**Do not launch two server versions against the same runs folder.** The lock only protects V4.1-aware launchers; old versions did not implement it. Extract into a new folder.
 
-6. Evaluation Metrics (Mean Square Error, etc), and
-7. Results Interpretation
+macOS/Linux: `bash scripts/start_unix.sh`. Installation needs Internet unless dependencies are pre-cached; the base runtime thereafter requires no cloud credentials or frontend build tooling.
 
+## Neural generation and Google connection
 
-**Potential Advantages or Benefits Estimation for Smart Buildings:**
+Open Settings → Connections. Use a restricted Gemini Developer API key for supported Developer API features. To use Vertex Veo, install the optional Google adapter and configure Application Default Credentials (ADC) outside the app, project, supported location, enabled service and billing. Optional GCS output URI may be needed. Connection testing checks credential/metadata access, not entitlement or pricing.
 
-A. Predictive Maintenance = No Breakdowns, (Labor cost, Travel cost, Planned Visits) | B. Environmental Impact | C. Higher Asset Value & Tenant Attraction | D. Carbon Emission, Energy Optimization and Savings | E. Integration with Renewable energy | F. Smarter Construction, Reduced Operational Waste, and Energy Efficient Buildings | G. Cleaner Indoor Air = Healthier Humans | H. Lower Utility Bills = Instant Payback | I. Carbon Taxes or Regulations | J. Attracting Talents, or workforce to a modern buildings | K. Operational Efficiency Without More Staff | L. Better ROI Over Time (Better resale value) | M. Customer Satisfaction, AI climate models, part of smart cities. I.e. Integration | N. Grid Independence & Energy Resilience (I.e During Grid Downtimes due to natural disasters, energy downtime etc.,) | O. Investing for Future Buildings
+```bash
+python -m pip install -e ".[google]"
+python -m pip install -e ".[adk,mcp]"
+# optional local packages; install in a compatible neural environment
+python -m pip install -e ".[wan]"
+python -m pip install -e ".[vision,speech,semantic,detect]"
+```
 
-**General Value Prop:** Smart Buildings transform spaces into intelligent, responsive environments — cutting energy waste, boosting occupant comfort, and unlocking real-time insights for better decisions — all while reducing carbon emissions and operating costs.
+Engines: Local Motion; local Wan; Gemini Omni video; Veo 3.1 standard, fast and lite. The model catalog is role-specific, not every Google model as a video generator. Planner, image keyframe, judging, visual perception, speech and semantic models are separately selectable in relevant views. See [V3 model and provider details](docs/STUDIO_V3.md) and the in-app Architecture and model capability matrix. Provider model IDs, preview entitlements, locations, duration/resolution choices, response contracts and price can change; verify current access. API keys are session memory only, not shipped or persisted. For local model setup see [V1](docs/ANALYSER_V1.md) and [V2](docs/STUDIO_V2.md).
 
-**Reports for reference**: IEA International Energy Agency | OECD Organization for Economic Cooperation and Development
+Generation media is silent in this workstation: provider audio is stripped, short video references are normalized to silent proxies when used, and native audio generation is not exposed. Upload authorized audio and add it to the timeline; video source audio is not copied automatically. Current Omni adapter supports one image or a short video reference, not uploaded audio conditioning. Long projects are assembled from bounded independent shots; visual character consistency is prompted/referenced, not guaranteed. No live frame streaming or arbitrary style-transfer/inpainting API.
 
-According to the IEA, **buildings are responsible for nearly 30-40% of global energy-related CO₂ emissions**. That’s Massive. Climate Change!
+## Architecture
 
+```text
+Web workspace (accessible HTML/CSS/JS; M3-inspired tokens)
+  ├── Generation / storyboard / editor / library
+  ├── Analysis / benchmark / quality
+  ├── Agent skills / trace / architecture / settings
+  └── FastAPI loopback API
+       ├── local task gate + revisioned JSON documents
+       ├── FFmpeg/FFprobe + NumPy/SciPy + optional JAX / local AI
+       ├── optional Google Developer API / Vertex Veo + ADC
+       ├── local skill workflows + optional ADK/MCP bridges
+       └── run reports, media, evals, HMAC-linked audit journal
+```
 
--------------------------------------------------------
+## Documentation
 
-**Case Study 3: AlphaFold Model Versions**
+- [Product vision, personas, sitemap and detailed view specifications](docs/PRODUCT_DESIGN.md)
+- [DESIGN.md — design tokens and rationale](DESIGN.md)
+- [Cloud and agent integration boundary](docs/CLOUD_DEPLOYMENT.md)
+- [Validation and limitations](docs/VALIDATION.md)
+- [Security and privacy](docs/SECURITY.md)
+- [Benchmarking protocol](docs/BENCHMARKING.md), [analysis evaluation](docs/EVALUATION.md), [generation evaluation](docs/STUDIO_EVALUATION.md)
+- [Technology stack](docs/TECH_STACK.md), [original architecture](docs/ARCHITECTURE.md)
+- [Versioned agent skills](src/vidscope/skills/skills.md), [V3 release](docs/STUDIO_V3.md)
 
-AlphaFold developed by DeepMind that predicts the 3D structure of proteins from their amino acid sequence with high accuracy. 
+## Developer workflow
 
-At its core, AlphaFold solves the "protein folding problem":
+```bash
+python -m pip install -e ".[dev]"
+python -m unittest discover -s tests -v
+python -m vidscope --help
+node --check src/vidscope/web/v4.js
+```
 
-<img width="1213" height="286" alt="image" src="https://github.com/user-attachments/assets/cc944859-fd56-45a1-9eaf-d67247604010" />
-
-We can reuse datasets across AlphaFold versions for single-sequence structure prediction, but only AlphaFold 2 is practically and fully usable today. AlphaFold 3 offers advanced capabilities, but access is restricted and not reproducible locally.
-
-Version-Specific Considerations
-
-AlphaFold 1
-		A. Input format: FASTA + preprocessed MSAs (custom pipeline), Output: Distance maps + coordinate models via Rosetta
-		B. Run locally: No official release; re-implementations exist but outdated
-		C. Best use: **Academic comparison only (use as a baseline)**
-		D. Can reuse sequences, but need to reconstruct old-style pipelines with multiple tools.
-
-AlphaFold 2
-		A. Input: FASTA, MSA generated via tools like JackHMMer, HHblits
-		B. Output: 3D atomic coordinates (.pdb), confidence metrics (pLDDT)
-		C. Run locally: Yes – full open-source model + Docker container available
-		D. Best use: All structure prediction tasks; high-quality general model
-		E. Same datasets work easily here with minimal adaptation.
-
-AlphaFold 3
-		A. Input: Protein + ligands/RNA/DNA (structured prompt)
-		B. Model availability: NOT open-source – only accessible via DeepMind’s API through Isomorphic Labs / Helix
-		C. Output: 3D structures with complex components (protein-ligand, etc.)
-		D. Best use: Modeling complexes and interactions (not just single proteins)
-
-Exploration Datasets:
-
-<img width="797" height="200" alt="image" src="https://github.com/user-attachments/assets/adeb2b2a-af15-4d9b-be75-47337f820446" />
-
-Applications:
-
-		A. Protein structure prediction: AlphaFold revolutionized prediction of 3D protein structures from sequences with near-experimental accuracy.
-		B. Drug discovery: Used to model target proteins for virtual screening, docking, and rational drug design.
-		C. Protein–protein interaction modeling: AlphaFold-Multimer helps predict how proteins bind and form complexes.
-		D. Functional annotation of unknown proteins: Enables structural insights for "dark proteome" in genomics and metagenomics.
-		E. Studying disease mutations: Helps analyze structural effects of mutations in cancer, neurodegeneration, and other conditions.
-
-
-Few Other Data Apps and For MLops Experiements:
-
-1.https://www.tensorflow.org/tensorboard
-2. https://grafana.com/
-3. https://streamlit.io/
-4. https://wandb.ai/
-
-
-Top 8 frameworks for AI agent development:
-
-		A. LangChain – LLM-based agents with tools, memory, and chains
-		B. AutoGen (Microsoft) – Multi-agent orchestration and conversation with tool use
-		C. OpenAI Gym / Gymnasium – Standard RL environments for training agents
-		D. Hugging Face Transformers + Agents – Pretrained LLMs with built-in tools and agent API
-		E. Unity ML-Agents Toolkit – 3D simulation and training for embodied/robotic agents
-		F. Haystack (deepset) – Retrieval-Augmented Generation (RAG) pipelines for knowledge agents
-		G. RLlib (Ray) – Scalable reinforcement learning, supports multi-agent training
-		H. CrewAI – LLM-based agent teamwork with role delegation and task collaboration
-
-
-
- 
-
-
-
+GitHub Actions includes Python 3.11–3.13 offline regression, JavaScript tests on real decoded fixture frames and a live browser smoke test. Examples contain synthetic/illustrative requests and prior measured fixtures, not public benchmark claims. Do not publish runs or credentials. Use separate demo and sensitive workspaces. See LICENSE for source licensing; external model and media rights are separate.
