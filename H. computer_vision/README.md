@@ -4,7 +4,11 @@
 
 # Projects 1:
 
-# VidScope 5.0 — AI Video Intelligence Studio
+#AI Video Intelligence Studio
+
+[https://vivekmlresearch.github.io/AI-video-scope/]
+
+(More details here: https://github.com/vivekmlresearch/AI-video-scope)
 
 **A local-first, evidence-driven creative workstation for video generation, editing, analytics, multi-model evaluation and auditable AI workflows.**
 
