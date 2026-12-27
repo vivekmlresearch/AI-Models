@@ -1,3 +1,9 @@
+
+# Computer Vision Projects
+
+
+# Projects 1:
+
 # VidScope 5.0 — AI Video Intelligence Studio
 
 **A local-first, evidence-driven creative workstation for video generation, editing, analytics, multi-model evaluation and auditable AI workflows.**
